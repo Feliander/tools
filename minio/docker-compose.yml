@@ -4,7 +4,7 @@ x-minio-env: &minio-env
 
 services:
   minio:
-    image: minio/minio:latest
+    image: iziherts/minio:latest
     container_name: minio
     restart: unless-stopped
     environment: *minio-env
@@ -22,7 +22,7 @@ services:
       retries: 3
 
   minio-init:
-    image: minio/mc:latest
+    image: iziherts/minio-mc:latest
     depends_on:
       minio:
         condition: service_healthy
